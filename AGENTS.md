@@ -2,12 +2,13 @@
 
 ## Project Structure & Module Organization
 
-This is a small CommonJS Node.js and Express application. `server.js` starts the app and mounts the routers in `routes/`. Business logic is in `lib/` (orders, inventory, pricing, tax, coupons, ledger, invoices, dates, and reports). The browser interface and its assets are in `public/`; `config.js` holds shop and application settings; `data/db.json` is the local data store. Architecture overview: `docs/architecture.svg`. There is currently no test directory.
+This is a small CommonJS Node.js and Express application. `server.js` starts the app and mounts the routers in `routes/`. Business logic is in `lib/` (orders, inventory, pricing, tax, coupons, ledger, invoices, dates, and reports). The browser interface and its assets are in `public/`; tests live in `test/` and use in-memory data. `config.js` holds shop and application settings; `data/db.json` is the local data store. Architecture overview: `docs/architecture.svg`.
 
 ## Build, Test, and Development Commands
 
 - `npm install` installs dependencies from `package.json` and `package-lock.json`.
 - `npm start` runs `node server.js` on port 3000 by default; set `PORT` to override it.
+- `node --test` runs the tests in `test/` with Node's built-in test runner.
 - `npm test` is currently a placeholder that exits with an error; no test framework or build script is configured.
 
 Do not start the server against important data while developing: requests can write directly to `data/db.json`.
